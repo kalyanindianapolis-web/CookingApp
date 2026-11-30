@@ -9,7 +9,9 @@ enum SeedRecipes {
         crispyVeggieBurger, paneerKajuMasala, greenMoongDal, dalMakhani,
         lasooniPalakPaneer, tawaPulao, bhutta,
         paneerHotGarlicSauce, burntGarlicRice, afghaniPaneer, palakKhichdi,
-        chilliCheeseCornSandwich, chiaPudding
+        chilliCheeseCornSandwich, chiaPudding,
+        methiMalaiMatar, shahiVegKorma, navratanKorma, paneerTikkaSandwich,
+        babyCornChilli, vegKhaoSwe, spinachRiceTandooriVeggies
     ]
 
     static let dalTadka = Recipe(
@@ -1975,5 +1977,438 @@ enum SeedRecipes {
             Step(order: 5, instruction: "Mash the rice and dal together. If it's too thick, add a little boiled water to loosen the consistency. Serve hot.")
         ],
         imageName: "recipe_palak_khichdi"
+    )
+
+    // MARK: - Methi Malai Matar
+
+    static let methiMalaiMatar = Recipe(
+        name: "Methi Malai Matar",
+        cuisine: "North Indian",
+        difficulty: .medium,
+        totalMinutes: 40,
+        defaultServings: 5,
+        sfSymbol: "leaf.fill",
+        accentHex: "16A34A",
+        isMultiDish: false,
+        mealType: .lunchDinner,
+        ingredients: [
+            Ingredient(name: "Ghee", amount: 2.5, unit: "tbsp"),
+            Ingredient(name: "Cumin seeds", amount: 1, unit: "tsp"),
+            Ingredient(name: "Cinnamon", amount: 1, unit: "inch"),
+            Ingredient(name: "Bay leaf", amount: 1, unit: "no."),
+            Ingredient(name: "Green cardamom", amount: 3, unit: "pods"),
+            Ingredient(name: "Onions (chopped)", amount: 4, unit: "medium"),
+            Ingredient(name: "Ginger garlic paste", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Green chillies (chopped)", amount: 2, unit: "nos."),
+            Ingredient(name: "Hing (asafoetida)", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Turmeric powder", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Kashmiri red chilli powder", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Spicy red chilli powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Cumin powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Coriander powder", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Hot water", amount: 1, unit: "as required"),
+            Ingredient(name: "Tomato (puree)", amount: 4, unit: "nos."),
+            Ingredient(name: "Salt", amount: 1, unit: "to taste"),
+            Ingredient(name: "Green peas", amount: 1.5, unit: "cups"),
+            Ingredient(name: "Fresh methi (1 small bunch)", amount: 2, unit: "cups"),
+            Ingredient(name: "Kasuri methi", amount: 1, unit: "tsp"),
+            Ingredient(name: "Garam masala", amount: 1, unit: "tsp"),
+            Ingredient(name: "Ginger (julienned)", amount: 1, unit: "inch"),
+            Ingredient(name: "Lemon juice", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Fresh cream", amount: 0.75, unit: "cup"),
+            Ingredient(name: "Fresh coriander (chopped)", amount: 1, unit: "small handful")
+        ],
+        steps: [
+            Step(order: 1, instruction: "Set a handi on high heat, add the ghee and let it melt."),
+            Step(order: 2, instruction: "Once the ghee is hot, add the cumin, cinnamon, bay leaf, green cardamom and chopped onions. Stir and cook on medium-high until the onions turn golden brown."),
+            Step(order: 3, instruction: "Add the ginger garlic paste and green chillies. Stir and cook on medium heat for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 4, instruction: "Add all the powdered spices, then a little hot water to stop them burning. Increase to medium-high and cook the masala until the ghee starts separating.", tip: "Hot water, not cold, so the masala doesn't stop cooking."),
+            Step(order: 5, instruction: "Add the tomato puree and salt. Stir and cook on medium heat for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 6, instruction: "Cover the handi and cook for 15–20 minutes, stirring at regular intervals, until the ghee separates. Add hot water if it gets dry.", timerSeconds: 1050),
+            Step(order: 7, instruction: "Add the green peas and stir well. Cook on medium heat, adding hot water to adjust the consistency. Cover and cook for 3–4 minutes.", timerSeconds: 210),
+            Step(order: 8, instruction: "Remove the lid, add the fresh methi and keep stirring. Cook on medium-low for 10–12 minutes.", timerSeconds: 660),
+            Step(order: 9, instruction: "Add the kasuri methi, garam masala, julienned ginger and lemon juice and stir well. Lower the flame or turn it off, then add the fresh cream and stir well.", tip: "Don't overcook after adding the cream, or it can split."),
+            Step(order: 10, instruction: "Add the chopped fresh coriander. Your Methi Malai Matar is ready.")
+        ]
+    )
+
+    // MARK: - Shahi Veg Korma
+
+    static let shahiVegKorma = Recipe(
+        name: "Shahi Veg Korma",
+        cuisine: "Mughlai",
+        difficulty: .medium,
+        totalMinutes: 60,
+        defaultServings: 6,
+        sfSymbol: "crown.fill",
+        accentHex: "B45309",
+        isMultiDish: false,
+        mealType: .lunchDinner,
+        ingredients: [
+            Ingredient(name: "Ghee", amount: 4, unit: "tbsp"),
+            Ingredient(name: "Onion (sliced)", amount: 5, unit: "medium"),
+            Ingredient(name: "Cashew nuts", amount: 9, unit: "nos."),
+            Ingredient(name: "Cumin seeds (jeera)", amount: 1, unit: "tsp"),
+            Ingredient(name: "Cinnamon stick", amount: 1, unit: "inch"),
+            Ingredient(name: "Bay leaf", amount: 2, unit: "nos."),
+            Ingredient(name: "Star anise", amount: 1, unit: "no."),
+            Ingredient(name: "Green cardamom", amount: 4, unit: "nos."),
+            Ingredient(name: "Black peppercorns", amount: 4, unit: "nos."),
+            Ingredient(name: "Cloves", amount: 6, unit: "nos."),
+            Ingredient(name: "Mace", amount: 1, unit: "no."),
+            Ingredient(name: "Nutmeg (grated)", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Green chillies (chopped)", amount: 2, unit: "nos."),
+            Ingredient(name: "Ginger (julienne)", amount: 1, unit: "inch"),
+            Ingredient(name: "Curd", amount: 1, unit: "cup"),
+            Ingredient(name: "Red chilli powder", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Coriander powder", amount: 3, unit: "tbsp"),
+            Ingredient(name: "Turmeric powder", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Besan", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Salt", amount: 1, unit: "to taste"),
+            Ingredient(name: "French beans (blanched)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Carrots (blanched)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Cauliflower (blanched)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Green peas", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Capsicum", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Water", amount: 500, unit: "ml"),
+            Ingredient(name: "Paneer (cubes)", amount: 250, unit: "g"),
+            Ingredient(name: "Saffron infused water", amount: 1, unit: "tsp"),
+            Ingredient(name: "Kewra water", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Kasuri methi", amount: 1, unit: "tsp"),
+            Ingredient(name: "Freshly prepared garam masala", amount: 1, unit: "tsp")
+        ],
+        steps: [
+            Step(order: 1, instruction: "Heat the ghee in a wok, add the sliced onions and cook on medium heat until they start to turn brown."),
+            Step(order: 2, instruction: "Spread the fried onions on a paper towel. Soak the cashew nuts in hot water for 10 minutes.", timerSeconds: 600),
+            Step(order: 3, instruction: "Grind the fried onions with the soaked cashews into a fine paste, adding water as required to adjust the consistency."),
+            Step(order: 4, instruction: "Heat the same ghee used for frying the onions. Add the whole spices, green chillies and ginger and sauté for a minute on low flame.", timerSeconds: 60),
+            Step(order: 5, instruction: "In a separate bowl, add the curd and mix in the red chilli powder, coriander powder, turmeric powder and besan. Whisk well so there are no lumps."),
+            Step(order: 6, instruction: "Add the curd mixture to the wok and stir continuously for 3–4 minutes. Increase the flame and cook until the oil separates.", timerSeconds: 210),
+            Step(order: 7, instruction: "Add the fried onion and cashew paste and salt to taste. Cook for 10–15 minutes.", timerSeconds: 750),
+            Step(order: 8, instruction: "Add the vegetables and cook for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 9, instruction: "Add the water to adjust the consistency of the gravy. Add the paneer, mix well and bring to a boil."),
+            Step(order: 10, instruction: "Add the saffron infused water, kewra water, kasuri methi and freshly prepared garam masala. Mix well, cover and cook on low flame for 5–6 minutes.", timerSeconds: 330),
+            Step(order: 11, instruction: "Serve hot with roti or paratha.")
+        ]
+    )
+
+    // MARK: - Navratan Korma
+
+    static let navratanKorma = Recipe(
+        name: "Navratan Korma",
+        cuisine: "Mughlai",
+        difficulty: .medium,
+        totalMinutes: 75,
+        defaultServings: 4,
+        sfSymbol: "star.fill",
+        accentHex: "C2410C",
+        isMultiDish: false,
+        mealType: .lunchDinner,
+        ingredients: [
+            // Base gravy
+            Ingredient(name: "Onion (roughly cut)", amount: 3, unit: "medium"),
+            Ingredient(name: "Ginger", amount: 2, unit: "inch"),
+            Ingredient(name: "Garlic", amount: 9, unit: "cloves"),
+            Ingredient(name: "Green chilli", amount: 2, unit: "nos."),
+            Ingredient(name: "Cashew (base gravy)", amount: 28, unit: "nos."),
+            Ingredient(name: "Magaz (melon seeds)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Bay leaf", amount: 2, unit: "nos."),
+            Ingredient(name: "Cinnamon", amount: 1, unit: "inch"),
+            Ingredient(name: "Black cardamom", amount: 1, unit: "no."),
+            Ingredient(name: "Green cardamom", amount: 3, unit: "nos."),
+            Ingredient(name: "Salt (base gravy)", amount: 1, unit: "large pinch"),
+            Ingredient(name: "Fresh coriander stems", amount: 1, unit: "handful"),
+            Ingredient(name: "Hot water (base gravy)", amount: 1, unit: "as required"),
+            // Navratan
+            Ingredient(name: "Carrot (diced)", amount: 1, unit: "medium"),
+            Ingredient(name: "Cauliflower (florets)", amount: 0.33, unit: "cup"),
+            Ingredient(name: "French beans (diced)", amount: 5, unit: "nos."),
+            Ingredient(name: "Sweet corn", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Green peas", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Cashew (navratan, halved)", amount: 8, unit: "nos."),
+            Ingredient(name: "Raisins", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Makhana", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Fruit cocktail", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Paneer (diced)", amount: 125, unit: "g"),
+            Ingredient(name: "Salt (boiling vegetables)", amount: 1, unit: "pinch"),
+            // Final cooking
+            Ingredient(name: "Oil (final)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Hot water (final)", amount: 1, unit: "as required"),
+            Ingredient(name: "Fresh cream", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Butter (optional)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "White pepper powder", amount: 1, unit: "pinch"),
+            Ingredient(name: "Roasted kasuri methi powder", amount: 1, unit: "pinch"),
+            Ingredient(name: "Garam masala", amount: 1, unit: "pinch"),
+            Ingredient(name: "Sugar", amount: 1, unit: "large pinch"),
+            Ingredient(name: "Salt (final)", amount: 1, unit: "to taste")
+        ],
+        steps: [
+            Step(order: 1, instruction: "For the base gravy: add the roughly cut onions, ginger, garlic, green chillies, cashews, magaz, bay leaves, cinnamon, black cardamom, green cardamom, a large pinch of salt, the coriander stems and enough hot water to a deep pot. Cover and cook on medium flame for 15 minutes.", timerSeconds: 900),
+            Step(order: 2, instruction: "Meanwhile, prep the vegetables: peel and dice the carrot into small, even pieces, cut the cauliflower into small florets, and dice the french beans to the same size. Keep the sweet corn, green peas, halved cashews, raisins, makhana, fruit cocktail and diced paneer ready."),
+            Step(order: 3, instruction: "Bring a pot of water to a boil. Add the carrot, cauliflower, beans, sweet corn and green peas with a pinch of salt and boil for 3–4 minutes. Drain, transfer to a bowl and set aside.", timerSeconds: 210),
+            Step(order: 4, instruction: "Switch off the flame under the gravy and let it cool completely. Discard the bay leaves, black cardamom and cinnamon, then blend everything else into a completely fine, smooth puree.", tip: "Cool completely before blending — hot gravy in a blender can build pressure and splash."),
+            Step(order: 5, instruction: "Heat the oil in a kadhai. Add the halved cashews, raisins and makhana and fry on low flame until lightly golden. Transfer to a bowl and set aside."),
+            Step(order: 6, instruction: "Strain the blended gravy directly into the same kadhai. Stir well, add hot water to adjust the consistency, and simmer for 3–4 minutes until silky and smooth.", timerSeconds: 210),
+            Step(order: 7, instruction: "Add the boiled vegetables, fried cashews, raisins and makhana, fruit cocktail and paneer. Add the fresh cream, butter, white pepper powder, roasted kasuri methi powder and garam masala."),
+            Step(order: 8, instruction: "Mix gently and taste. Adjust the salt and add a little sugar if needed. Cook for 3–4 minutes so everything comes together.", timerSeconds: 210),
+            Step(order: 9, instruction: "Serve with your choice of bread.", tip: "The gravy should be slightly thin when done, because it thickens as it sits (it has cashew).")
+        ]
+    )
+
+    // MARK: - Paneer Tikka Sandwich
+
+    static let paneerTikkaSandwich = Recipe(
+        name: "Paneer Tikka Sandwich",
+        cuisine: "North Indian",
+        difficulty: .easy,
+        totalMinutes: 30,
+        defaultServings: 4,
+        sfSymbol: "square.stack.fill",
+        accentHex: "F59E0B",
+        isMultiDish: false,
+        mealType: .snacks,
+        ingredients: [
+            // Marinade
+            Ingredient(name: "Mustard oil", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Kashmiri red chilli powder", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Coriander powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Turmeric powder", amount: 0.25, unit: "tsp"),
+            Ingredient(name: "Garam masala", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Cumin powder", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Black salt", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Roasted kasuri methi powder", amount: 1, unit: "pinch"),
+            Ingredient(name: "Green cardamom powder", amount: 1, unit: "pinch"),
+            Ingredient(name: "Ginger garlic paste", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Lemon juice", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Curd (thick)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Salt (marinade)", amount: 1, unit: "to taste"),
+            // Tossing
+            Ingredient(name: "Paneer (diced)", amount: 250, unit: "g"),
+            Ingredient(name: "Onion (diced)", amount: 1, unit: "large"),
+            Ingredient(name: "Capsicum (diced)", amount: 2, unit: "medium"),
+            Ingredient(name: "Butter (tossing)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Oil", amount: 1, unit: "tsp"),
+            Ingredient(name: "Salt (tossing)", amount: 1, unit: "as required"),
+            // Filling & sandwich assembly
+            Ingredient(name: "Mayonnaise", amount: 2.5, unit: "tbsp"),
+            Ingredient(name: "Fresh coriander (chopped)", amount: 1, unit: "small handful"),
+            Ingredient(name: "Butter (soft, for spreading)", amount: 1, unit: "as required"),
+            Ingredient(name: "Cheese slice", amount: 1, unit: "as required"),
+            Ingredient(name: "Butter (soft, for grilling)", amount: 1, unit: "as required"),
+            Ingredient(name: "Sandwich bread", amount: 1, unit: "as required")
+        ],
+        steps: [
+            Step(order: 1, instruction: "Marinade: in a bowl, whisk the mustard oil and Kashmiri red chilli powder with a fork or whisk. Add the remaining powdered spices, ginger garlic paste, lemon juice, curd and salt, and whisk into a lump-free marinade."),
+            Step(order: 2, instruction: "Optional smoking: place a bowl with live charcoal in the marinade bowl, add ghee on the charcoal and cover for 3–4 minutes. This step is completely optional.", timerSeconds: 210),
+            Step(order: 3, instruction: "Tossing: set a wok over high heat and, once hot, add the butter and oil."),
+            Step(order: 4, instruction: "Add the diced onions and toss over high flame until translucent. Add the capsicum and cook over high flame for a minute.", timerSeconds: 60),
+            Step(order: 5, instruction: "Add the diced paneer, stir well and sauté over high flame for a minute. Then add the prepared marinade, stir gently and cook over high flame for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 6, instruction: "Taste and adjust the salt if required. Transfer the filling to a bowl and let it cool."),
+            Step(order: 7, instruction: "Filling: once cooled, move half the mixture to a bowl and stir in the mayonnaise and fresh coriander. Your sandwich filling is ready.", tip: "You can add the mayo to the entire batch if you prefer."),
+            Step(order: 8, instruction: "Assembly: spread soft butter on 2 slices of bread. Spread the paneer tikka filling evenly on one slice, place a cheese slice on top and close with the second slice."),
+            Step(order: 9, instruction: "Heat a grill pan until hot, apply butter and grill the sandwich on both sides until crisp and golden brown with grill marks.", tip: "To replicate a grill machine, press down on the sandwich with a plate while grilling."),
+            Step(order: 10, instruction: "Cut as you prefer and serve with ketchup, green chutney and potato chips.")
+        ]
+    )
+
+    // MARK: - Baby Corn Chilli
+
+    static let babyCornChilli = Recipe(
+        name: "Baby Corn Chilli",
+        cuisine: "Indo-Chinese",
+        difficulty: .medium,
+        totalMinutes: 35,
+        defaultServings: 3,
+        sfSymbol: "flame.fill",
+        accentHex: "DC2626",
+        isMultiDish: false,
+        mealType: .lunchDinner,
+        ingredients: [
+            // Boiling the baby corn
+            Ingredient(name: "Baby corn", amount: 250, unit: "g"),
+            Ingredient(name: "Water (for boiling)", amount: 1, unit: "as required"),
+            Ingredient(name: "Salt (boiling)", amount: 1, unit: "pinch"),
+            // Batter & frying
+            Ingredient(name: "Cornflour", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Refined flour", amount: 0.25, unit: "cup"),
+            Ingredient(name: "Baking powder", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Salt (batter)", amount: 1, unit: "to taste"),
+            Ingredient(name: "Black pepper powder", amount: 1, unit: "pinch"),
+            Ingredient(name: "Water (batter)", amount: 1, unit: "as required"),
+            Ingredient(name: "Oil (for frying)", amount: 1, unit: "as required"),
+            // Tossing
+            Ingredient(name: "Oil (tossing)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Onions (chopped)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Ginger (chopped)", amount: 1, unit: "inch"),
+            Ingredient(name: "Garlic (chopped)", amount: 4, unit: "tbsp"),
+            Ingredient(name: "Coriander stems (chopped)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Green chillies (slit)", amount: 4, unit: "nos."),
+            Ingredient(name: "Vegetable stock / hot water", amount: 175, unit: "ml"),
+            Ingredient(name: "Light soy sauce", amount: 1, unit: "tsp"),
+            Ingredient(name: "Dark soy sauce", amount: 1, unit: "tsp"),
+            Ingredient(name: "Green chilli (made into paste)", amount: 2, unit: "nos."),
+            Ingredient(name: "Sugar", amount: 1, unit: "pinch"),
+            Ingredient(name: "Salt (sauce)", amount: 1, unit: "to taste"),
+            Ingredient(name: "White pepper", amount: 1, unit: "pinch"),
+            Ingredient(name: "Cornstarch", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Water (slurry)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Capsicum", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Spring onion bulbs (chopped)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Fresh coriander", amount: 1, unit: "small handful"),
+            Ingredient(name: "Spring onion greens", amount: 1, unit: "small handful")
+        ],
+        steps: [
+            Step(order: 1, instruction: "To boil the baby corn: cut it into bite-sized diagonal pieces and put them in a bowl."),
+            Step(order: 2, instruction: "Boil water in a stock pot with a pinch of salt. Add the baby corn and cook for 7–8 minutes until almost cooked.", tip: "Don't cook it completely — it gets cooked again in the sauce.", timerSeconds: 450),
+            Step(order: 3, instruction: "Strain the baby corn through a sieve and let it cool."),
+            Step(order: 4, instruction: "To fry: add the cornflour, refined flour, baking powder, salt and black pepper powder to a large bowl. Gradually add water while whisking continuously to make a thick, lump-free batter."),
+            Step(order: 5, instruction: "Add the boiled baby corn to the batter and coat all the pieces well."),
+            Step(order: 6, instruction: "Fry in moderately hot oil on medium to high heat. Carefully drop in the coated baby corn and fry until crisp and light golden brown.", tip: "Double fry for extra crispiness if you like."),
+            Step(order: 7, instruction: "Remove from the oil and transfer onto a sieve so the excess oil drips off."),
+            Step(order: 8, instruction: "To toss: set a wok on high flame and heat it well. Add the oil and swirl to coat the wok."),
+            Step(order: 9, instruction: "Add the onions, ginger, garlic, coriander stems and green chillies. Stir and cook on high flame for a minute.", timerSeconds: 60),
+            Step(order: 10, instruction: "Add the vegetable stock or hot water and bring to a boil."),
+            Step(order: 11, instruction: "Once boiling, add the light soy sauce, dark soy sauce, green chilli paste, sugar, salt and white pepper powder and mix well."),
+            Step(order: 12, instruction: "Mix the cornstarch and water in a separate bowl into a lump-free slurry. Add it to the sauce while whisking continuously; the sauce will thicken."),
+            Step(order: 13, instruction: "Lower the flame once the sauce thickens. Add the fried baby corn with the capsicum, spring onion bulbs and fresh coriander and toss well to coat.", tip: "Don't cook much at this stage, or the fried baby corn will turn soggy."),
+            Step(order: 14, instruction: "Add the spring onion greens. Your Baby Corn Chilli is ready.")
+        ]
+    )
+
+    // MARK: - Veg Khao Swe
+
+    static let vegKhaoSwe = Recipe(
+        name: "Veg Khao Swe",
+        cuisine: "Burmese",
+        difficulty: .medium,
+        totalMinutes: 35,
+        defaultServings: 7,
+        sfSymbol: "fork.knife",
+        accentHex: "F97316",
+        isMultiDish: true,
+        mealType: .lunchDinner,
+        ingredients: [
+            // Fresh homemade coconut milk (about 800 ml)
+            Ingredient(name: "Fresh coconut", amount: 2, unit: "cups"),
+            Ingredient(name: "Water (first grinding)", amount: 2, unit: "cups"),
+            Ingredient(name: "Water (second extraction)", amount: 0.875, unit: "cup"),
+            // Soup
+            Ingredient(name: "Onion", amount: 2, unit: "medium"),
+            Ingredient(name: "Garlic", amount: 7, unit: "cloves"),
+            Ingredient(name: "Ginger", amount: 1, unit: "inch"),
+            Ingredient(name: "Green chillies", amount: 2, unit: "nos."),
+            Ingredient(name: "Coriander stems", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Oil", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Turmeric powder", amount: 2, unit: "tsp"),
+            Ingredient(name: "Red chilli powder", amount: 2, unit: "tsp"),
+            Ingredient(name: "Coriander powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Cumin powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "French beans (soup)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Carrots (soup)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Baby corn (soup)", amount: 0.5, unit: "cup"),
+            Ingredient(name: "Vegetable stock / hot water", amount: 750, unit: "ml"),
+            Ingredient(name: "Jaggery", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Salt", amount: 1, unit: "to taste"),
+            Ingredient(name: "Besan (gram flour)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Coconut milk (homemade, from above)", amount: 800, unit: "ml"),
+            Ingredient(name: "Lemon juice (soup)", amount: 1, unit: "as required"),
+            // Assembly
+            Ingredient(name: "Boiled noodles", amount: 1, unit: "as required"),
+            Ingredient(name: "Onions (sliced)", amount: 1, unit: "as required"),
+            Ingredient(name: "Crushed roasted peanuts", amount: 1, unit: "as required"),
+            Ingredient(name: "Fried noodles", amount: 1, unit: "as required"),
+            Ingredient(name: "Fresh coriander (chopped)", amount: 1, unit: "as required"),
+            Ingredient(name: "Fresh spring onion greens (chopped)", amount: 1, unit: "as required"),
+            Ingredient(name: "Fried garlic", amount: 1, unit: "as required"),
+            Ingredient(name: "Fried onions (birista)", amount: 1, unit: "as required"),
+            Ingredient(name: "Chilli oil", amount: 1, unit: "as required"),
+            Ingredient(name: "Lemon wedges", amount: 1, unit: "as required")
+        ],
+        steps: [
+            Step(order: 1, instruction: "For the coconut milk: roughly chop the fresh coconut and grind it as fine as possible in a grinding jar with the first 2 cups of water."),
+            Step(order: 2, instruction: "Put the coconut paste in a muslin cloth over a sieve and squeeze well to extract the coconut milk."),
+            Step(order: 3, instruction: "Put the pulp back in the grinding jar with the remaining 3/4 to 1 cup of water and repeat to extract the maximum coconut milk. This yields about 800 ml; keep it aside for the khao swe."),
+            Step(order: 4, instruction: "For the soup: grind the onions, garlic, ginger, green chillies and coriander stems with a little water into a fine paste."),
+            Step(order: 5, instruction: "Set a wok on medium-high heat, add the oil and the ground onion paste. Stir and cook for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 6, instruction: "Lower the flame and add the powdered spices with a little water. Cook until the spices release their oil."),
+            Step(order: 7, instruction: "Add the french beans, carrots and baby corn and stir well. Add the vegetable stock or hot water, jaggery and salt to taste. Stir, bring to a boil and cook on medium flame for 5–6 minutes.", timerSeconds: 330),
+            Step(order: 8, instruction: "Lower the flame. In a separate bowl, mix the besan with a few tablespoons of the coconut milk into a lump-free slurry, then stir it into the rest of the coconut milk.", tip: "Make sure there are no lumps."),
+            Step(order: 9, instruction: "Add the besan-coconut milk to the wok and stir well. Increase to medium and simmer for 5–6 minutes, stirring at regular intervals.", timerSeconds: 330),
+            Step(order: 10, instruction: "Taste and adjust the salt, and finish with some lemon juice. The khao swe curry is ready."),
+            Step(order: 11, instruction: "To assemble: place the boiled noodles in a bowl and pour the hot soup over. Top with roasted crushed peanuts, fresh onion slices, fried noodles, fried onions, fried garlic, chopped coriander and spring onion greens, chilli oil and a lemon wedge on the side."),
+            Step(order: 12, instruction: "Serve hot, adjusting the toppings to your preference.")
+        ]
+    )
+
+    // MARK: - Spinach Rice with Veggies in Tandoori Sauce
+
+    static let spinachRiceTandooriVeggies = Recipe(
+        name: "Spinach Rice with Veggies in Tandoori Sauce",
+        cuisine: "North Indian",
+        difficulty: .medium,
+        totalMinutes: 50,
+        defaultServings: 4,
+        sfSymbol: "leaf.fill",
+        accentHex: "15803D",
+        isMultiDish: true,
+        mealType: .lunchDinner,
+        ingredients: [
+            // Veggies & tandoori sauce
+            Ingredient(name: "Oil (veggies)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Ginger garlic chilli paste", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Zucchini", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Mushroom", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Baby corn (boiled)", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Mixed bell peppers", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Broccoli (blanched)", amount: 0.33, unit: "cup"),
+            Ingredient(name: "Chilli flakes (veggies)", amount: 1, unit: "tsp"),
+            Ingredient(name: "Butter (sauce)", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Refined flour", amount: 2, unit: "tbsp"),
+            Ingredient(name: "Milk", amount: 500, unit: "ml"),
+            Ingredient(name: "Kashmiri red chilli powder", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Coriander powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Cumin powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Dry mango powder", amount: 1, unit: "tsp"),
+            Ingredient(name: "Black salt", amount: 0.25, unit: "tsp"),
+            Ingredient(name: "Roasted kasuri methi", amount: 0.25, unit: "tsp"),
+            Ingredient(name: "Turmeric powder", amount: 0.25, unit: "tsp"),
+            Ingredient(name: "Garam masala", amount: 0.5, unit: "tsp"),
+            Ingredient(name: "Salt (sauce)", amount: 1, unit: "to taste"),
+            Ingredient(name: "Black pepper", amount: 1, unit: "pinch"),
+            Ingredient(name: "Fresh coriander (chopped, sauce)", amount: 1, unit: "small handful"),
+            // Spinach rice
+            Ingredient(name: "Spinach", amount: 1, unit: "bunch"),
+            Ingredient(name: "Mint", amount: 9, unit: "leaves"),
+            Ingredient(name: "Fresh coriander (rice)", amount: 1, unit: "very small handful"),
+            Ingredient(name: "Green chilli", amount: 2, unit: "nos."),
+            Ingredient(name: "Oil (rice)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Butter (rice)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Garlic (chopped)", amount: 1, unit: "tbsp"),
+            Ingredient(name: "Ginger (chopped)", amount: 1, unit: "tsp"),
+            Ingredient(name: "Onion (sliced)", amount: 1, unit: "medium"),
+            Ingredient(name: "Salt (rice)", amount: 1, unit: "to taste"),
+            Ingredient(name: "Sugar", amount: 1, unit: "pinch"),
+            Ingredient(name: "Red chilli flakes (rice)", amount: 1, unit: "tsp"),
+            Ingredient(name: "Basmati (cooked)", amount: 1.5, unit: "cups"),
+            Ingredient(name: "Lemon juice", amount: 1, unit: "tsp")
+        ],
+        steps: [
+            Step(order: 1, instruction: "For the veggies: set a wok over high flame and, once hot, add the oil and let it heat well."),
+            Step(order: 2, instruction: "Add the ginger garlic chilli paste and cook over high flame briefly."),
+            Step(order: 3, instruction: "Add the zucchini and mushroom and toss over high flame for a minute. Add the remaining veggies with the chilli flakes and toss for another minute.", timerSeconds: 120),
+            Step(order: 4, instruction: "Set the tossed veggies aside until the tandoori sauce is made."),
+            Step(order: 5, instruction: "For the tandoori sauce: heat a pan well and add the butter. Once it melts, add the flour, mix well and cook over low flame until the flour's texture becomes sandy."),
+            Step(order: 6, instruction: "Add the milk in three batches, whisking continuously so there are no lumps, until the sauce is smooth."),
+            Step(order: 7, instruction: "Add all the powdered spices and stir well. Cook over medium flame for 2–3 minutes, then switch off the flame.", timerSeconds: 150),
+            Step(order: 8, instruction: "Optional, for a smoky flavour: place a bowl with a small piece of live charcoal over the sauce and pour melted ghee on it. Cover the pan with a lid and leave for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 9, instruction: "Remove the lid and charcoal, switch the flame back on and add the tossed veggies. Stir well and cook for 1–2 minutes.", timerSeconds: 90),
+            Step(order: 10, instruction: "Taste and adjust the salt, then add the chopped coriander over the sauce."),
+            Step(order: 11, instruction: "For the spinach rice: blanch the spinach in boiling water for 15–20 seconds, then transfer it immediately to ice-cold water.", timerSeconds: 18),
+            Step(order: 12, instruction: "Grind the blanched spinach with the mint, coriander and green chilli into a fine puree in a mixer grinder jar."),
+            Step(order: 13, instruction: "Add the oil and butter to a hot wok. Once hot, add the garlic, ginger and onion and cook over high flame until the onions turn light golden brown."),
+            Step(order: 14, instruction: "Add the spinach puree with the salt, sugar and red chilli flakes. Stir well and cook for 3–4 minutes over medium-high flame.", timerSeconds: 210),
+            Step(order: 15, instruction: "Add the cooked basmati rice and gently stir to coat it with the spinach puree. Cook for 2–3 minutes.", timerSeconds: 150),
+            Step(order: 16, instruction: "Add the lemon juice and stir well. Serve the spinach rice with the veggies in tandoori sauce.")
+        ]
     )
 }
