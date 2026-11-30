@@ -119,7 +119,7 @@ struct HomeView: View {
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(showFavoritesOnly ? .red : .secondary)
                     .frame(width: 40, height: 40)
-                    .background(Color(uiColor: .systemBackground))
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.06), radius: 3, y: 1)
             }
@@ -194,7 +194,7 @@ struct HomeView: View {
         Button { showAddRecipe = true } label: {
             Image(systemName: "plus")
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(uiColor: .systemBackground))
                 .frame(width: 56, height: 56)
                 .background(Color.primary)
                 .clipShape(Circle())

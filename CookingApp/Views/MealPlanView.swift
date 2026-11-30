@@ -79,7 +79,7 @@ struct MealPlanView: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
-                    .background(Color(uiColor: .systemBackground))
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .shadow(color: .black.opacity(0.1), radius: 8, y: 4)
                     .padding(.top, 60)
@@ -130,7 +130,7 @@ struct MealPlanView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.primary)
                     .frame(width: 30, height: 30)
-                    .background(Color(uiColor: .systemBackground))
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
             }
@@ -150,7 +150,7 @@ struct MealPlanView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.primary)
                     .frame(width: 30, height: 30)
-                    .background(Color(uiColor: .systemBackground))
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
             }
@@ -188,7 +188,7 @@ struct MealPlanView: View {
                 }
             }
         }
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
     }
@@ -199,7 +199,7 @@ struct MealPlanView: View {
         Button(action: addDayToGrocery) {
             Label("Add day to grocery list", systemImage: "cart.badge.plus")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(dayEntries.isEmpty ? Color.white : Color(uiColor: .systemBackground))
                 .frame(maxWidth: .infinity)
                 .padding(14)
                 .background(dayEntries.isEmpty ? Color(uiColor: .systemGray3) : Color.primary)
@@ -212,7 +212,6 @@ struct MealPlanView: View {
     }
 
     private func addDayToGrocery() {
-        var seen: Set<String> = []
         for entry in dayEntries {
             guard let recipe = recipeStore.allRecipes.first(where: { $0.id == entry.recipeId }) else { continue }
             // Apply the picked variation so we pull its ingredients, not the base's.
@@ -223,10 +222,9 @@ struct MealPlanView: View {
             } else {
                 effective = recipe
             }
+            // No de-dupe here: GroceryStore.add merges same-name unchecked
+            // items and combines their quantities.
             for ing in effective.ingredients {
-                let key = ing.groceryName.lowercased()
-                guard !seen.contains(key) else { continue }
-                seen.insert(key)
                 groceryStore.add(
                     name: ing.groceryName,
                     quantity: ing.displayAmount,
@@ -269,14 +267,14 @@ struct DayChip: View {
             VStack(spacing: 3) {
                 Text(dayLetter)
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(isSelected ? .white : .secondary)
+                    .foregroundStyle(isSelected ? Color(uiColor: .systemBackground) : Color.secondary)
 
                 Text(dayNumber)
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(isSelected ? .white : .primary)
+                    .foregroundStyle(isSelected ? Color(uiColor: .systemBackground) : Color.primary)
 
                 Circle()
-                    .fill(isSelected ? Color.white.opacity(0.5) : (isToday ? Color.primary : Color.clear))
+                    .fill(isSelected ? Color(uiColor: .systemBackground).opacity(0.5) : (isToday ? Color.primary : Color.clear))
                     .frame(width: 4, height: 4)
             }
             .frame(maxWidth: .infinity)
@@ -345,10 +343,12 @@ struct MealSlotRow: View {
                         .foregroundStyle(Color(uiColor: .systemGray3))
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 12)
             .padding(.trailing, 14)
             .padding(.vertical, 14)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
     }

@@ -130,7 +130,9 @@ struct RecipeDetailView: View {
         } label: {
             Image(systemName: favorites.isFavorite(recipe) ? "heart.fill" : "heart")
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(favorites.isFavorite(recipe) ? .red : .primary)
+                // Always on a white circle, so use black (Color.primary turns
+                // white in dark mode and the outline heart disappears).
+                .foregroundStyle(favorites.isFavorite(recipe) ? Color.red : Color.black)
                 .frame(width: 36, height: 36)
                 .background(.white.opacity(0.92))
                 .clipShape(Circle())
@@ -166,7 +168,7 @@ struct RecipeDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(10)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -191,7 +193,7 @@ struct RecipeDetailView: View {
             .clipShape(Capsule())
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -222,7 +224,7 @@ struct RecipeDetailView: View {
             }
         }
         .padding(.horizontal, 14)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -232,7 +234,7 @@ struct RecipeDetailView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Text("\(step.order)")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.readableForeground(onHex: effectiveRecipe.accentHex))
                         .frame(width: 24, height: 24)
                         .background(Color(hex: effectiveRecipe.accentHex))
                         .clipShape(Circle())
@@ -244,7 +246,7 @@ struct RecipeDetailView: View {
                                 .foregroundStyle(.secondary)
                         }
                         if let secs = step.timerSeconds {
-                            Label("\(secs / 60) min timer", systemImage: "timer")
+                            Label("\(StepRow.timerLabel(secs)) timer", systemImage: "timer")
                                 .font(.caption)
                                 .foregroundStyle(Color(hex: effectiveRecipe.accentHex))
                         }
@@ -252,7 +254,7 @@ struct RecipeDetailView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
-                .background(Color(uiColor: .systemBackground))
+                .background(Color(uiColor: .secondarySystemGroupedBackground))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
@@ -270,7 +272,7 @@ struct RecipeDetailView: View {
         Button { showIngredientCheck = true } label: {
             Text("Start Cooking →")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.readableForeground(onHex: effectiveRecipe.accentHex))
                 .frame(maxWidth: .infinity)
                 .padding(14)
                 .background(Color(hex: effectiveRecipe.accentHex))

@@ -43,7 +43,10 @@ struct CookingModeView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 32)
         }
-        .preferredColorScheme(.dark)
+        // Force dark only for this subtree. `.preferredColorScheme` would set
+        // the scheme on the whole presentation chain and leave the presenting
+        // sheet dark after this cover is dismissed.
+        .environment(\.colorScheme, .dark)
         .onAppear {
             CookTimerNotifier.requestAuthorization()
             UIApplication.shared.isIdleTimerDisabled = true   // keep screen awake while cooking
@@ -201,7 +204,6 @@ struct CookingModeView: View {
                 }
             } else {
                 Button {
-                    groceryStore.clearChecked()
                     dismiss()
                 } label: {
                     Text("Finish ✓")

@@ -34,8 +34,8 @@ struct IngredientCheckView: View {
 
                     if !available.isEmpty {
                         ingredientSection(
-                            title: "✅ You have it",
-                            subtitle: "These are on your grocery list",
+                            title: "🛒 On your grocery list",
+                            subtitle: "Already on your list to buy",
                             items: available,
                             tint: .green
                         )
@@ -43,8 +43,8 @@ struct IngredientCheckView: View {
 
                     if !missing.isEmpty {
                         ingredientSection(
-                            title: "❌ Not on your list",
-                            subtitle: "These are missing from your grocery list",
+                            title: "❌ Not on your list yet",
+                            subtitle: "Add these if you still need to buy them",
                             items: missing,
                             tint: .red
                         )
@@ -78,7 +78,7 @@ struct IngredientCheckView: View {
                 .font(.system(size: 28))
                 .foregroundStyle(.green)
             VStack(alignment: .leading, spacing: 2) {
-                Text("You're all set!")
+                Text("Everything's on your list")
                     .font(.system(size: 15, weight: .semibold))
                 Text("All ingredients are on your grocery list")
                     .font(.caption)
@@ -96,7 +96,7 @@ struct IngredientCheckView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(recipe.name)
                     .font(.system(size: 17, weight: .bold))
-                Text("\(available.count) of \(recipe.ingredients.count) ingredients available")
+                Text("\(available.count) of \(recipe.ingredients.count) on your grocery list")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -115,7 +115,7 @@ struct IngredientCheckView: View {
             }
         }
         .padding(16)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .padding(.top, 16)
     }
@@ -149,7 +149,7 @@ struct IngredientCheckView: View {
                     }
                 }
             }
-            .background(Color(uiColor: .systemBackground))
+            .background(Color(uiColor: .secondarySystemGroupedBackground))
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
@@ -177,7 +177,7 @@ struct IngredientCheckView: View {
             } label: {
                 Text("Start Cooking →")
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.readableForeground(onHex: recipe.accentHex))
                     .frame(maxWidth: .infinity)
                     .padding(14)
                     .background(Color(hex: recipe.accentHex))

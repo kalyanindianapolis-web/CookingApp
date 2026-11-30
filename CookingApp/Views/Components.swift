@@ -12,6 +12,25 @@ extension Color {
         let b = Double(v & 0xFF) / 255
         self.init(red: r, green: g, blue: b)
     }
+
+    /// Black or white, whichever reads better on top of the given hex fill.
+    /// Uses WCAG relative luminance and picks the higher-contrast option.
+    static func readableForeground(onHex hex: String) -> Color {
+        let s = hex.trimmingCharacters(in: .alphanumerics.inverted)
+        var v: UInt64 = 0
+        Scanner(string: s).scanHexInt64(&v)
+        func linear(_ c: Double) -> Double {
+            c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        let r = linear(Double((v >> 16) & 0xFF) / 255)
+        let g = linear(Double((v >> 8) & 0xFF) / 255)
+        let b = linear(Double(v & 0xFF) / 255)
+        let luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        // Contrast vs white: 1.05 / (L + 0.05); vs black: (L + 0.05) / 0.05.
+        let contrastWithWhite = 1.05 / (luminance + 0.05)
+        let contrastWithBlack = (luminance + 0.05) / 0.05
+        return contrastWithBlack > contrastWithWhite ? .black : .white
+    }
 }
 
 // MARK: - Recipe card (used in HomeView and RecipePickerSheet)
@@ -50,7 +69,7 @@ struct RecipeCard: View {
                     if isUserRecipe {
                         Text("MY RECIPE")
                             .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color(uiColor: .systemBackground))
                             .padding(.horizontal, 5).padding(.vertical, 2)
                             .background(Color.primary)
                             .clipShape(RoundedRectangle(cornerRadius: 4))
@@ -84,7 +103,7 @@ struct RecipeCard: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(14)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.04), radius: 3, y: 1)
     }

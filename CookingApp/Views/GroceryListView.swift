@@ -28,21 +28,30 @@ struct GroceryListView: View {
         }
     }
 
+    // A List (not a ScrollView) so `.swipeActions` on item rows actually works.
+    // Rows are styled to keep the previous card look: clear row backgrounds,
+    // no system separators, and each category drawn as one rounded card.
     private var groceryList: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                if !groceryStore.checkedItems.isEmpty {
-                    clearCheckedButton
-                }
-                ForEach(categorisedItems, id: \.0) { category, items in
-                    sectionHeader("\(category.emoji) \(category.rawValue)")
-                    itemsSection(items)
+        List {
+            header
+                .plainListRow(top: 0)
+            if !groceryStore.checkedItems.isEmpty {
+                clearCheckedButton
+                    .plainListRow(top: 16)
+            }
+            ForEach(categorisedItems, id: \.0) { category, items in
+                sectionHeader("\(category.emoji) \(category.rawValue)")
+                    .plainListRow(top: 16)
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    itemRow(item, isFirst: index == 0, isLast: index == items.count - 1)
+                        .plainListRow(top: index == 0 ? 16 : 0)
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 100)
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .environment(\.defaultMinListRowHeight, 0)
+        .contentMargins(.bottom, 100, for: .scrollContent)
     }
 
     private var clearCheckedButton: some View {
@@ -57,7 +66,7 @@ struct GroceryListView: View {
             .foregroundStyle(.red)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(Color(uiColor: .systemBackground))
+            .background(Color(uiColor: .secondarySystemGroupedBackground))
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
     }
@@ -102,40 +111,39 @@ struct GroceryListView: View {
             .padding(.top, 4)
     }
 
-    private func itemsSection(_ list: [GroceryItem]) -> some View {
+    private func itemRow(_ item: GroceryItem, isFirst: Bool, isLast: Bool) -> some View {
         VStack(spacing: 0) {
-            ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
-                itemRow(item)
-                if index < list.count - 1 {
-                    Divider().padding(.leading, 48)
+            HStack(spacing: 12) {
+                Image(systemName: item.isChecked ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 22))
+                    .foregroundStyle(item.isChecked ? Color.green : Color(uiColor: .systemGray3))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.name)
+                        .font(.system(size: 15, weight: .medium))
+                        .strikethrough(item.isChecked)
+                        .foregroundStyle(item.isChecked ? .secondary : .primary)
+                    if !item.quantity.isEmpty {
+                        Text(item.quantity)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                Spacer()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            if !isLast {
+                Divider().padding(.leading, 48)
             }
         }
-        .background(Color(uiColor: .systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-
-    private func itemRow(_ item: GroceryItem) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: item.isChecked ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 22))
-                .foregroundStyle(item.isChecked ? Color.green : Color(uiColor: .systemGray3))
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(item.name)
-                    .font(.system(size: 15, weight: .medium))
-                    .strikethrough(item.isChecked)
-                    .foregroundStyle(item.isChecked ? .secondary : .primary)
-                if !item.quantity.isEmpty {
-                    Text(item.quantity)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            Spacer()
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(UnevenRoundedRectangle(
+            topLeadingRadius: isFirst ? 12 : 0,
+            bottomLeadingRadius: isLast ? 12 : 0,
+            bottomTrailingRadius: isLast ? 12 : 0,
+            topTrailingRadius: isFirst ? 12 : 0
+        ))
         .contentShape(Rectangle())
         .onTapGesture { groceryStore.toggle(item) }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -151,7 +159,7 @@ struct GroceryListView: View {
         Button { showAddSheet = true } label: {
             Image(systemName: "plus")
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(uiColor: .systemBackground))
                 .frame(width: 56, height: 56)
                 .background(Color.primary)
                 .clipShape(Circle())
@@ -163,6 +171,20 @@ struct GroceryListView: View {
             AddGroceryItemSheet()
                 .environmentObject(groceryStore)
         }
+    }
+}
+
+// MARK: - List row styling
+
+private extension View {
+    /// Strips List row chrome so content keeps the hand-built card look:
+    /// 20pt side margins (as before), a given top gap, no separator, clear background.
+    func plainListRow(top: CGFloat) -> some View {
+        self
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .listRowInsets(EdgeInsets(top: top, leading: 20, bottom: 0, trailing: 20))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
     }
 }
 

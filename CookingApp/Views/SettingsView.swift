@@ -166,12 +166,20 @@ struct SettingsView: View {
 
     // MARK: - About
 
+    /// "1.2 (34)" from the bundle's marketing version and build number.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        guard let build = info?["CFBundleVersion"] as? String, !build.isEmpty else { return version }
+        return "\(version) (\(build))"
+    }
+
     private var aboutSection: some View {
         Section("App") {
             HStack {
                 Text("Version")
                 Spacer()
-                Text("1.0")
+                Text(appVersion)
                     .foregroundStyle(.secondary)
             }
             HStack {
